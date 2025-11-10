@@ -1,3 +1,4 @@
+/* --- 1. Global & Main Page Styles --- */
 :root {
     --primary-color: #007BFF;
     --secondary-color: #0056b3;
@@ -12,21 +13,94 @@
 body {
     font-family: 'Poppins', sans-serif;
     background-color: var(--body-bg);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
     margin: 0;
     color: var(--text-color-dark);
 }
 
-.chat-container {
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+    padding: 20px;
+}
+
+.main-content h1 {
+    font-size: 3.5em;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.main-content p {
+    font-size: 1.2em;
+    color: #555;
+    max-width: 500px;
+}
+
+/* --- 2. Floating Chat Button --- */
+#open-chat-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--text-color-light);
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+#open-chat-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+#open-chat-btn svg {
+    width: 30px;
+    height: 30px;
+}
+
+/* --- 3. Chatbot Popup Container --- */
+.chatbot-popup {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
     width: 450px;
-    height: 90vh;
+    height: 70vh;
     max-height: 700px;
+    z-index: 1001;
+
+    /* Hide by default */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease-out;
+}
+
+/* Show class (toggled by JS) */
+.chatbot-popup.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* --- 4. Chatbot Internal Styles --- */
+.chat-container {
+    width: 100%;
+    height: 100%;
     background-color: var(--container-bg);
     border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -37,7 +111,7 @@ body {
     color: var(--text-color-light);
     padding: 20px;
     text-align: center;
-    border-bottom: 1px solid transparent;
+    position: relative; /* For the close button */
 }
 .chat-header h2 {
     margin: 0;
@@ -47,6 +121,24 @@ body {
     margin: 5px 0 0;
     font-size: 0.9em;
     opacity: 0.9;
+}
+
+#close-chat-btn {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-color-light);
+    font-size: 28px;
+    font-weight: 300;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+#close-chat-btn:hover {
+    opacity: 1;
 }
 
 .chat-box {
@@ -76,12 +168,27 @@ body {
 .message {
     padding: 12px 18px;
     border-radius: 20px;
-    max-width: 75%;
+    max-width: 80%;
     line-height: 1.5;
     animation: fadeIn 0.3s ease-in-out;
+    word-wrap: break-word;
 }
 .message p { margin: 0; }
-.message img { max-width: 50px; float: left; margin-right: 10px; border-radius: 5px; }
+.message img { 
+    max-width: 50px; 
+    float: left; 
+    margin-right: 10px; 
+    border-radius: 5px; 
+    vertical-align: middle;
+}
+.message a {
+    color: var(--secondary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+.message a:hover {
+    text-decoration: underline;
+}
 
 .bot-message {
     background-color: var(--bot-message-bg);
@@ -101,6 +208,7 @@ body {
     align-items: center;
     padding: 15px 20px;
     border-top: 1px solid #e0e0e0;
+    background: #fff;
 }
 
 #user-input {
@@ -113,7 +221,6 @@ body {
     font-family: 'Poppins', sans-serif;
     transition: background-color 0.3s ease;
 }
-
 #user-input:focus {
     outline: none;
     background-color: #e6e6e6;
@@ -128,15 +235,17 @@ body {
     border-radius: 50%;
     margin-left: 10px;
     cursor: pointer;
-    font-size: 1.5em;
     display: flex;
     justify-content: center;
     align-items: center;
     transition: background-color 0.3s ease;
 }
-
 #send-btn:hover {
     background-color: var(--secondary-color);
+}
+#send-btn svg {
+    width: 24px;
+    height: 24px;
 }
 
 /* Typing Indicator */
@@ -159,4 +268,27 @@ body {
 @keyframes bounce {
     0%, 60%, 100% { transform: translateY(0); }
     30% { transform: translateY(-5px); }
+}
+
+/* --- 5. Responsive Design --- */
+@media (max-width: 500px) {
+    .main-content h1 {
+        font-size: 2.5em;
+    }
+    .main-content p {
+        font-size: 1em;
+    }
+    
+    #open-chat-btn {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .chatbot-popup {
+        width: 90vw;
+        height: 80vh;
+        bottom: 90px;
+        right: 5vw;
+        left: 5vw;
+    }
 }
