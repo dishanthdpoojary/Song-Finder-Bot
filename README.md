@@ -1,15 +1,5 @@
 # AI Song Finder Bot
 
-## Introduction
-
-Software Used
-
-Working of Chatbot
-
-Implementation
-
-Conclusion
-
 ### Introduction
 
 AI Song Finder Bot is a web-based chatbot designed to find songs, artists, and albums.
